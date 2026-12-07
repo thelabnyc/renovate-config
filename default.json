@@ -31,6 +31,14 @@
     "git-submodules": {
         "enabled": true
     },
+    // HashiCorp's release-signing keys were reported stolen. Remove this and
+    // the HashiCorp rules at the end of packageRules once HashiCorp confirms
+    // the keys are rotated.
+    "terraform": {
+        "lockFileMaintenance": {
+            "enabled": false
+        }
+    },
     "packageRules": [
         // Include the GitLab PyPI registry for all Python packages
         {
@@ -266,6 +274,24 @@
             "matchPackageNames": ["django", "Django", "wagtail"],
             "matchUpdateTypes": ["minor"],
             "automerge": false
+        },
+        // HashiCorp's release-signing keys were reported stolen. Hold every
+        // HashiCorp update until HashiCorp confirms the keys are rotated.
+        {
+            "matchPackageNames": [
+                "/^([^/]+\\.[^/]+\\/)?hashicorp\\//i",
+                "@hashicorp/**"
+            ],
+            "enabled": false
+        },
+        {
+            "matchSourceUrls": ["https://github.com/hashicorp/**"],
+            "enabled": false
+        },
+        {
+            "matchManagers": ["terraform"],
+            "matchUpdateTypes": ["lockFileMaintenance"],
+            "enabled": false
         }
     ],
     "customManagers": [
