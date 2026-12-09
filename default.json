@@ -271,6 +271,14 @@
             ],
             "automerge": true
         },
+        // Lock file maintenance deletes package-lock.json and reinstalls. npm
+        // then rebuilds the lock from any node_modules an earlier branch in
+        // the same run left behind, so the refresh comes out empty. Going
+        // first keeps node_modules empty.
+        {
+            "matchUpdateTypes": ["lockFileMaintenance"],
+            "prPriority": 10
+        },
         // Disable auto-merge for minor updates of Django and Wagtail
         // (these frameworks can have breaking changes in minor versions)
         {
