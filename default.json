@@ -14,8 +14,11 @@
     "gitLabIgnoreApprovals": true,
     // Use conventional commit format (feat:, fix:, chore:, etc.)
     "semanticCommits": "enabled",
-    // Auto-close the dependency dashboard issue when all updates are resolved
-    "dependencyDashboardAutoclose": true,
+    // Close the dashboard issue once no updates are left
+    "dependencyDashboard": {
+        "enabled": true,
+        "autoclose": true
+    },
     // Wait 3 days before proposing new versions to avoid buggy/insecure releases
     "minimumReleaseAge": "3 days",
     // Limit to 3 PRs per hour to avoid overwhelming CI
