@@ -23,7 +23,7 @@
             "allowedVersions": "<=3.14",
             "rangeStrategy": "replace"
         },
-        // npm semver reads a docker tag suffix (3.14.3459-node24-geospatial)
+        // npm semver reads a docker tag suffix (3.14.3459-node26-geospatial)
         // as a prerelease, which never satisfies the ranges above.
         {
             "matchDatasources": ["docker"],
