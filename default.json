@@ -214,6 +214,20 @@
             "matchPackageNames": ["/eslint/"],
             "groupName": "eslint"
         },
+        // Batch library patches into one weekly MR. Stays above the groups
+        // below, so they keep their own MRs and schedules.
+        {
+            "matchDatasources": ["npm", "pypi"],
+            "matchUpdateTypes": ["patch"],
+            "matchPackageNames": [
+                "!/thelabui/",
+                "!/tsischemas/",
+                "!/thelabnyc/"
+            ],
+            "groupName": "library-patches",
+            "schedule": ["* 0-12 * * 1"],
+            "recreateWhen": "always"
+        },
         // Group boto packages and limit to weekly updates (they release constantly)
         {
             "matchPackageNames": ["/boto3/", "/botocore/"],
