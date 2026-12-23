@@ -72,7 +72,8 @@
             ],
             "versioning": "regex:^ubuntu.+blender(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
         },
-        // Group all Docker digest updates into a single MR to reduce noise.
+        // Group all pins and digests into a single MR to reduce noise. Docker
+        // images move on to the weekly base-images group below.
         // recreateWhen: always is required to keep automerge working on the
         // recurring docker-digest branch. The branch name and MR title are
         // constant across iterations (digests have no version in the title),
@@ -218,7 +219,7 @@
             "recreateWhen": "always"
         },
         {
-            "matchDepNames": ["node", "python", "/python/", "!/python-/"],
+            "matchDepNames": ["node", "python"],
             "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
             "groupName": "base-images",
             "schedule": ["* 0-12 * * 1"],
