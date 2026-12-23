@@ -261,6 +261,30 @@
             ],
             "minimumReleaseAge": null
         },
+        // Batch CI tooling into one weekly MR. The window covers two Renovate
+        // runs, since prHourlyLimit can push a group past the first one.
+        // recreateWhen: see docker-digest.
+        {
+            "matchManagers": ["pre-commit"],
+            "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+            "groupName": "ci-tooling",
+            "schedule": ["* 0-12 * * 1"],
+            "recreateWhen": "always"
+        },
+        {
+            "matchPackageNames": [
+                "registry.gitlab.com/thelabnyc/ops-utils",
+                "thelabnyc/thelab-ci-components",
+                "/tox/",
+                "/^(astral-sh\\/)?ruff$/",
+                "/^(commitizen(-tools)?\\/)?commitizen$/",
+                "/^((ghcr\\.io\\/)?astral(-sh)?\\/)?uv$/"
+            ],
+            "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+            "groupName": "ci-tooling",
+            "schedule": ["* 0-12 * * 1"],
+            "recreateWhen": "always"
+        },
         // Auto-merge low-risk updates (patches, pins, digests, lock file maintenance)
         {
             "matchUpdateTypes": [
