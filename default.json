@@ -214,8 +214,8 @@
             "matchPackageNames": ["/eslint/"],
             "groupName": "eslint"
         },
-        // Batch library patches into one weekly MR. Stays above the groups
-        // below, so they keep their own MRs and schedules.
+        // Batch library patches, ESLint's included, into one weekly MR. Stays
+        // above the groups below, so they keep their own MRs and schedules.
         {
             "matchDatasources": ["npm", "pypi"],
             "matchUpdateTypes": ["patch"],
