@@ -209,6 +209,21 @@
             "matchDepNames": ["node"],
             "groupName": "node"
         },
+        // Batch base images, Python and Node into one weekly MR
+        {
+            "matchDatasources": ["docker"],
+            "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+            "groupName": "base-images",
+            "schedule": ["* 0-12 * * 1"],
+            "recreateWhen": "always"
+        },
+        {
+            "matchDepNames": ["node", "python", "/python/", "!/python-/"],
+            "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+            "groupName": "base-images",
+            "schedule": ["* 0-12 * * 1"],
+            "recreateWhen": "always"
+        },
         // Group all ESLint-related packages into a single MR
         {
             "matchPackageNames": ["/eslint/"],
