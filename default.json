@@ -208,6 +208,15 @@
             "matchCurrentVersion": "<5",
             "allowedVersions": "<5"
         },
+        // Temporary: npm 12 refuses our GitLab registry's tarball URLs by default.
+        // Lift once repos set npm's allow-remote, or GitLab serves them elsewhere.
+        {
+            "matchDatasources": ["npm"],
+            "matchPackageNames": ["npm"],
+            // matchCurrentVersion never matches a range in engines.npm
+            "matchCurrentValue": "!/^\\D*(1[2-9]|[2-9]\\d)/",
+            "allowedVersions": "<12"
+        },
         // Group all Python version updates together
         {
             "matchDepNames": ["python", "/python/", "!/python-/"],
