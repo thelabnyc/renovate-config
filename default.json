@@ -328,13 +328,15 @@
         },
         // Auto-merge minors of our own packages, tox and mypy, below 1.0 too.
         // Our GitLab-only Python packages are named because that registry gives
-        // no source URL. snapshottest is left out: PyPI has the upstream one.
+        // no source URL, and wagtail-spa-integration because its PyPI metadata
+        // has none. snapshottest is left out: PyPI has the upstream one.
         {
             "matchPackageNames": [
                 "@thelabnyc/**",
                 "thelabui",
                 "tsischemas",
                 "tsisso",
+                "wagtail-spa-integration",
                 "thelabnyc/thelab-ci-components",
                 "tox",
                 "tox-uv",
