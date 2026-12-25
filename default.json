@@ -51,6 +51,14 @@
                 "https://gitlab.com/api/v4/groups/269576/-/packages/pypi/simple"
             ]
         },
+        // Not registered on PyPI, so anybody could publish a package there under these names
+        {
+            "matchDatasources": ["pypi"],
+            "matchPackageNames": ["thelabui", "tsischemas", "tsisso"],
+            "registryUrls": [
+                "https://gitlab.com/api/v4/groups/269576/-/packages/pypi/simple"
+            ]
+        },
         // For npm packages, replace version ranges entirely (e.g., ^1.0.0 -> ^1.1.0)
         {
             "matchPackageNames": ["*"],
@@ -290,16 +298,52 @@
                 "/thelabnyc/",
                 // Only on our GitLab index, which gives no release dates, so
                 // it would never pass the age check.
-                "tsisso",
-                // Its PyPI page has no links, so the source URL rule misses it.
-                "wagtail-spa-integration"
+                "tsisso"
             ],
             "minimumReleaseAge": null
         },
-        // Our libraries on public PyPI
+        // Our libraries on public PyPI, by name because the publisher sets the
+        // source URL: a hijacked package could claim ours. Keep the list the same
+        // as in the automerge rule below. snapshottest is left out: PyPI has the
+        // upstream one.
         {
-            "description": "Disable minimumReleaseAge for packages with a thelab source URL",
-            "matchSourceUrls": ["https://gitlab.com/thelabnyc/**"],
+            "description": "Disable minimumReleaseAge for thelab libraries on public PyPI",
+            "matchDatasources": ["pypi"],
+            "matchPackageNames": [
+                "asymmetric-jwt-auth",
+                "django-auth-logger",
+                "django-exact-target",
+                "django-logpipe",
+                "django-modelcluster-stubs",
+                "django-oscar-api-checkout",
+                "django-oscar-bluelight",
+                "django-oscar-bundles",
+                "django-oscar-cch",
+                "django-oscar-cybersource",
+                "django-oscar-reports",
+                "django-oscar-stubs",
+                "django-oscar-wfrs",
+                "django-periodic-tasks",
+                "django-permissionedforms-stubs",
+                "django-shopify-sync",
+                "django-sns-view2",
+                "django-treebeard-stubs",
+                "fluentcron",
+                "instrumented-soap",
+                "laces-stubs",
+                "requests-unixsocket2",
+                "telepath-stubs",
+                "thelab-instrumentation",
+                "thelab-typing",
+                "thelabdb",
+                "wagtail-draftail-plugins",
+                "wagtail-links",
+                "wagtail-nav-menus",
+                "wagtail-spa-integration",
+                "wagtail-stubs",
+                "wagtailcloudinary",
+                "willow-stubs"
+            ],
             "minimumReleaseAge": null
         },
         // Batch CI tooling into one weekly MR. The window covers two Renovate
@@ -338,16 +382,12 @@
             "automerge": true
         },
         // Auto-merge minors of our own packages, tox and mypy, below 1.0 too.
-        // Our GitLab-only Python packages are named because that registry gives
-        // no source URL, and wagtail-spa-integration because its PyPI metadata
-        // has none. snapshottest is left out: PyPI has the upstream one.
         {
             "matchPackageNames": [
                 "@thelabnyc/**",
                 "thelabui",
                 "tsischemas",
                 "tsisso",
-                "wagtail-spa-integration",
                 "thelabnyc/thelab-ci-components",
                 "tox",
                 "tox-uv",
@@ -357,10 +397,45 @@
             "matchUpdateTypes": ["minor"],
             "automerge": true
         },
-        // Our libraries on public PyPI. The datasource keeps Docker images out.
+        // Our libraries on public PyPI, by name because the publisher sets the
+        // source URL. Keep the list the same as in the release age rule above.
         {
             "matchDatasources": ["pypi"],
-            "matchSourceUrls": ["https://gitlab.com/thelabnyc/**"],
+            "matchPackageNames": [
+                "asymmetric-jwt-auth",
+                "django-auth-logger",
+                "django-exact-target",
+                "django-logpipe",
+                "django-modelcluster-stubs",
+                "django-oscar-api-checkout",
+                "django-oscar-bluelight",
+                "django-oscar-bundles",
+                "django-oscar-cch",
+                "django-oscar-cybersource",
+                "django-oscar-reports",
+                "django-oscar-stubs",
+                "django-oscar-wfrs",
+                "django-periodic-tasks",
+                "django-permissionedforms-stubs",
+                "django-shopify-sync",
+                "django-sns-view2",
+                "django-treebeard-stubs",
+                "fluentcron",
+                "instrumented-soap",
+                "laces-stubs",
+                "requests-unixsocket2",
+                "telepath-stubs",
+                "thelab-instrumentation",
+                "thelab-typing",
+                "thelabdb",
+                "wagtail-draftail-plugins",
+                "wagtail-links",
+                "wagtail-nav-menus",
+                "wagtail-spa-integration",
+                "wagtail-stubs",
+                "wagtailcloudinary",
+                "willow-stubs"
+            ],
             "matchUpdateTypes": ["minor"],
             "automerge": true
         },
