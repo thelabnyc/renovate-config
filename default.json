@@ -326,6 +326,33 @@
             ],
             "automerge": true
         },
+        // Auto-merge minors of our own packages, tox and mypy, below 1.0 too.
+        // Our GitLab-only Python packages are named because that registry gives
+        // no source URL, and wagtail-spa-integration because its PyPI metadata
+        // has none. snapshottest is left out: PyPI has the upstream one.
+        {
+            "matchPackageNames": [
+                "@thelabnyc/**",
+                "thelabui",
+                "tsischemas",
+                "tsisso",
+                "wagtail-spa-integration",
+                "thelabnyc/thelab-ci-components",
+                "tox",
+                "tox-uv",
+                "mypy",
+                "pre-commit/mirrors-mypy"
+            ],
+            "matchUpdateTypes": ["minor"],
+            "automerge": true
+        },
+        // Our libraries on public PyPI. The datasource keeps Docker images out.
+        {
+            "matchDatasources": ["pypi"],
+            "matchSourceUrls": ["https://gitlab.com/thelabnyc/**"],
+            "matchUpdateTypes": ["minor"],
+            "automerge": true
+        },
         // Lock file maintenance deletes package-lock.json and reinstalls. npm
         // then rebuilds the lock from any node_modules an earlier branch in
         // the same run left behind, so the refresh comes out empty. Going
