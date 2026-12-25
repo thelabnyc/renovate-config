@@ -287,8 +287,19 @@
                 "/^registry\\.gitlab\\.com\\/thelabnyc\\//",
                 "/^gitlab\\.com\\/thelabnyc\\//",
                 "/^https:\\/\\/gitlab\\.com\\/thelabnyc\\//",
-                "/thelabnyc/"
+                "/thelabnyc/",
+                // Only on our GitLab index, which gives no release dates, so
+                // it would never pass the age check.
+                "tsisso",
+                // Its PyPI page has no links, so the source URL rule misses it.
+                "wagtail-spa-integration"
             ],
+            "minimumReleaseAge": null
+        },
+        // Our libraries on public PyPI
+        {
+            "description": "Disable minimumReleaseAge for packages with a thelab source URL",
+            "matchSourceUrls": ["https://gitlab.com/thelabnyc/**"],
             "minimumReleaseAge": null
         },
         // Batch CI tooling into one weekly MR. The window covers two Renovate
